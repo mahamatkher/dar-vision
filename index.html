@@ -31,8 +31,8 @@ button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer;ba
 
 header{position:absolute;inset:0 0 auto;z-index:9;display:flex;align-items:center;gap:32px;padding:18px var(--g)}
 .logo{display:flex;align-items:center;gap:12px;margin-inline-end:auto;direction:ltr}.logo img{width:66px;background:none}.logo img+img{width:140px}
-nav{display:flex;gap:30px}nav a{padding:10px 0;font-size:16px;text-decoration:none;white-space:nowrap}nav a:hover,nav [aria-current]{text-decoration:underline;text-underline-offset:8px;text-decoration-thickness:2px;text-decoration-color:var(--gold)}
-.lang{display:flex}.lang button,#menu{min-width:44px;min-height:44px;font-size:15px;text-align:center}.lang button{opacity:.65}.lang [aria-pressed=true]{opacity:1;font-weight:500}#menu{display:none;font-weight:500}
+nav{display:flex;gap:30px;order:1}nav a{padding:10px 0;font-size:16px;text-decoration:none;white-space:nowrap}nav a:hover,nav [aria-current]{text-decoration:underline;text-underline-offset:8px;text-decoration-thickness:2px;text-decoration-color:var(--gold)}
+.lang{display:flex;order:2}.lang button,#menu{min-width:44px;min-height:44px;font-size:15px;text-align:center}.lang button{opacity:.65}.lang [aria-pressed=true]{opacity:1;font-weight:500}#menu{display:none;order:3}
 .home header{color:#fff}
 
 #villa{position:relative;isolation:isolate;display:flex;flex-direction:column;justify-content:flex-end;min-height:max(620px,100svh);overflow:hidden;color:#fff;background:#2b2320}
@@ -86,7 +86,15 @@ dialog img{height:100%;object-fit:contain;background:none}dialog div{display:fle
 
 @media(min-width:1061px){.open3{flex-wrap:nowrap}.open3 div{flex:none}}
 @media(max-width:1060px){
- #menu{display:block}header{gap:6px}nav{display:none;position:absolute;top:100%;inset-inline:0;background:#fff;color:var(--ink);flex-direction:column;gap:0;padding:6px var(--g) 20px;border-bottom:1px solid var(--line)}nav.open{display:flex}nav a{padding:13px 0;font-size:24px}
+ header{position:fixed;gap:4px;padding-block:10px;transition:transform .25s,background .2s}
+ .stuck header{background:#fff;color:var(--ink);box-shadow:0 1px var(--line)}.away:not(.menu) header:not(:focus-within){transform:translateY(-100%)}
+ #menu{display:grid;place-items:center;width:48px;height:48px;margin-inline-end:-10px;touch-action:manipulation}#menu path{transform-box:view-box;transform-origin:12px 12px;transition:transform .25s,opacity .15s}
+ .menu #menu path:nth-child(1){transform:rotate(45deg) translateY(5px)}.menu #menu path:nth-child(2){opacity:0}.menu #menu path:nth-child(3){transform:rotate(-45deg) translateY(-5px)}
+ .lang button{min-width:48px;min-height:48px}
+ nav{position:fixed;inset:68px 0 0;height:calc(100dvh - 68px);z-index:-1;flex-direction:column;gap:0;padding:20px var(--g) max(28px,env(safe-area-inset-bottom));overflow-y:auto;overscroll-behavior:contain;background:var(--ink);color:#fff;visibility:hidden;opacity:0;transition:opacity .2s,visibility .2s}
+ .menu nav{visibility:visible;opacity:1}.menu header{background:var(--ink);color:#fff;box-shadow:none}.menu{overflow:hidden}
+ nav a{display:flex;align-items:center;min-height:64px;padding:8px 0;border-bottom:1px solid #ffffff2e;font-size:clamp(28px,8vw,40px);font-weight:500;letter-spacing:-.02em;line-height:1.2}:lang(ar) nav a{letter-spacing:0}
+ nav a:hover{text-decoration:none}nav [aria-current]{text-decoration:none;color:var(--gold)}
  .foot{grid-template-columns:1fr 1fr}
 }
 @media(max-width:760px){
@@ -103,9 +111,9 @@ dialog img{height:100%;object-fit:contain;background:none}dialog div{display:fle
 <body class="home">
 <header>
  <a class="logo" href="#accueil" aria-label="Dar Vision"><img id="lm" src="img/mark-w.webp" width="240" height="115" alt=""><img id="lw" src="img/word-w.webp" width="420" height="49" alt=""></a>
- <nav id="nav"><a href="#accueil" data-t="n0">Accueil</a><a href="#a-propos" data-t="n1">À propos</a><a href="#services" data-t="n2">Services</a><a href="#projets" data-t="n3">Projets</a><a href="#contact" data-t="n4">Contact</a></nav>
  <div class="lang" role="group" aria-label="Langue"><button data-l="fr" aria-label="Français">FR</button><button data-l="ar" aria-label="العربية" lang="ar">عربي</button></div>
- <button id="menu" aria-expanded="false" aria-controls="nav" data-t="menu">Menu</button>
+ <button id="menu" type="button" aria-expanded="false" aria-controls="nav" aria-label="Ouvrir le menu"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M3 7h18"/><path d="M3 12h18"/><path d="M3 17h18"/></svg></button>
+ <nav id="nav" aria-label="Menu principal"><a href="#accueil" data-t="n0">Accueil</a><a href="#a-propos" data-t="n1">À propos</a><a href="#services" data-t="n2">Services</a><a href="#projets" data-t="n3">Projets</a><a href="#contact" data-t="n4">Contact</a></nav>
 </header>
 
 <main>
@@ -238,7 +246,7 @@ const T = {
  mrh:["من المجسم إلى الصورة"],mrp:["المشروع نفسه في مرحلتين. يحدد المجسم الأحجام، وتُظهر الصورة الحجر والإضاءة والزرع."],mr1:["مجسم ثلاثي الأبعاد"],mr2:["صورة مسائية"],
  go3:["تجوّل في الفيلا بالأبعاد الثلاثية"],au:["جولة موجّهة"],qt:["إنهاء الجولة"],
  hi:["اسحب للنظر حولك"],
- n0:["الرئيسية"],n1:["من نحن"],n2:["خدماتنا"],n3:["مشاريعنا"],n4:["اتصل بنا"],menu:["القائمة"],
+ n0:["الرئيسية"],n1:["من نحن"],n2:["خدماتنا"],n3:["مشاريعنا"],n4:["اتصل بنا"],
  cta:["ناقش مشروعي"],see:["شاهد كل المشاريع"],know:["طريقة عملنا"],
  h1:["شاهد فيلتك بالأبعاد الثلاثية قبل بناء أول جدار"],
  hp:["ادخل فيلا A-01 غرفة بعد غرفة كأنها بُنيت بالفعل."],
@@ -257,7 +265,7 @@ const T = {
  copy:["© 2026 دار فيجن. جميع الحقوق محفوظة."],
  fs:["صور هذا الموقع مجسمات وتصاميم ثلاثية الأبعاد وليست صورًا لمبانٍ منجزة."]
 };
-const W = {need:["Indiquez votre nom et la ville du projet.","اكتب اسمك ومدينة المشروع."],
+const W = {open:["Ouvrir le menu","افتح القائمة"],close:["Fermer le menu","أغلق القائمة"],main:["Menu principal","القائمة الرئيسية"],need:["Indiquez votre nom et la ville du projet.","اكتب اسمك ومدينة المشروع."],
  hello:["Bonjour Dar Vision, je souhaite parler d’un projet.","السلام عليكم دار فيجن، أريد مناقشة مشروع."],todo:["à compléter","يُستكمل"],l3:["Chargement de la villa 3D","جارٍ تحميل الفيلا"],no3:["La 3D ne s’affiche pas sur cet appareil. Les images restent disponibles dans Projets.","العرض ثلاثي الأبعاد لا يعمل على هذا الجهاز. الصور متاحة في صفحة مشاريعنا."],zoom:["Agrandir l’image","تكبير الصورة"]};
 const REACH = [["Téléphone","الهاتف"],["Adresse","العنوان"],["E-mail","البريد الإلكتروني"],["WhatsApp","واتساب"]];
 
@@ -295,19 +303,28 @@ function draw(){
  const val=i=>!vals[i]?W.todo[L]:href[i]?`<a href="${esc(href[i])}"><bdi dir="ltr">${esc(vals[i])}</bdi></a>`:esc(vals[i]);
  $("reach").innerHTML=REACH.map((t,i)=>`<li><h3>${esc(t[L])}</h3><p class="soft">${val(i)}</p></li>`).join("");
  $("freach").innerHTML=REACH.map((t,i)=>`<li>${esc(t[L])}: ${val(i)}</li>`).join("");
- label();calc();
+ nav(document.body.classList.contains("menu"));label();calc();
 }
 const show=i=>{at=(i+KEYS.length)%KEYS.length;const k=KEYS[at];$("big").src=`img/${k}.webp`;$("big").alt=$("cap").textContent=IMG[k][L]};
 document.addEventListener("click",e=>{const b=e.target.closest("[data-k]");if(b){show(KEYS.indexOf(b.dataset.k));$("box").showModal()}});
 $("prev").onclick=()=>show(at-1);$("next").onclick=()=>show(at+1);$("shut").onclick=()=>$("box").close();
 $("box").onkeydown=e=>{const d={ArrowLeft:-1,ArrowRight:1}[e.key];if(d)show(at+(L==1?-d:d))};
 document.querySelector(".lang").onclick=e=>{const l=e.target.dataset.l;if(l){L=LG.indexOf(l);try{localStorage.setItem("lang",l)}catch(x){}draw()}};
-const nav=o=>{$("nav").classList.toggle("open",o);$("menu").setAttribute("aria-expanded",$("nav").classList.contains("open"))};
-$("menu").onclick=()=>nav();
+/* Menu mobile : icône, Échap, page bloquée derrière, focus rendu au bouton, en-tête qui revient en remontant */
+const B=document.body,behind=()=>[document.querySelector("main"),$("last"),document.querySelector("footer")];
+const paint=()=>{const w=B.classList.contains("menu")||B.classList.contains("home")&&!(B.classList.contains("stuck")&&phone.matches);
+ for(const [i,n] of [["lm","mark"],["lw","word"]]){const f=`img/${n}${w?"-w":""}.webp`;if($(i).getAttribute("src")!=f)$(i).src=f}};
+const phone=matchMedia("(max-width:1060px)");
+const nav=o=>{const was=B.classList.contains("menu");B.classList.toggle("menu",o);$("menu").setAttribute("aria-expanded",o);$("menu").setAttribute("aria-label",(o?W.close:W.open)[L]);$("nav").setAttribute("aria-label",W.main[L]);
+ if(o!=was)behind().forEach(x=>x.inert=o);paint()};
+$("menu").onclick=()=>nav(!B.classList.contains("menu"));
+addEventListener("keydown",e=>{if(e.key=="Escape"&&B.classList.contains("menu")){nav(false);$("menu").focus()}});
+phone.addEventListener("change",()=>nav(false));
+let y0=0;addEventListener("scroll",()=>{if(B.classList.contains("menu")||B.classList.contains("exploring"))return;const y=Math.max(0,scrollY);B.classList.toggle("stuck",y>70);if(Math.abs(y-y0)>6){B.classList.toggle("away",y>y0&&y>140);y0=y}paint()},{passive:true});
 const go=()=>{const want=location.hash.slice(1),v=[...all(".view")].some(x=>x.dataset.v==want)?want:"accueil";
  all(".view").forEach(x=>{x.classList.toggle("on",x.dataset.v==v);if(x.dataset.v!=v)x.querySelectorAll("video").forEach(m=>m.pause())});
  all("#nav a").forEach(a=>a.hash=="#"+v?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"));
- $("last").hidden=v=="contact";const h=v=="accueil";document.body.classList.toggle("home",h);$("lm").src=h?"img/mark-w.webp":"img/mark.webp";$("lw").src=h?"img/word-w.webp":"img/word.webp";nav(false);scrollTo(0,0)};
+ $("last").hidden=v=="contact";const h=v=="accueil";document.body.classList.toggle("home",h);nav(false);scrollTo(0,0)};
 addEventListener("hashchange",go);
 document.querySelector(".does ul").onpointerover=e=>{const l=e.target.closest("li");if(l)$("peek").src=`img/${PEEK[[...l.parentNode.children].indexOf(l)]}.webp`};
 $("nav").addEventListener("click",()=>nav(false));
