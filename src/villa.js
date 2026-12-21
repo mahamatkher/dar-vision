@@ -7,19 +7,16 @@ import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
-import { GTAOPass } from 'three/addons/postprocessing/GTAOPass.js';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
-import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
-import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 
-export async function start(host, { base = 'villa/', low = false, reduce = false, cars = true, ...cb } = {}) {
-const SKY_ROT = -1.6, ENV_ROT = 2.2, CAR_ROT = 0;
+export async function start(host, { base = 'villa/', low = false, reduce = false, ...cb } = {}) {
+const SKY_ROT = -1.6, ENV_ROT = 2.2;
 
 // ---------- renderer / scene ----------
-const renderer = new THREE.WebGLRenderer({ antialias: low, powerPreference: 'high-performance' });
+const renderer = new THREE.WebGLRenderer({ antialias: false, powerPreference: 'high-performance' });
 let W = Math.max(1, host.clientWidth), H = Math.max(1, host.clientHeight);
-renderer.setPixelRatio(Math.min(devicePixelRatio, low ? 1.25 : 1.5));
+renderer.setPixelRatio(Math.min(devicePixelRatio, low ? 1.25 : 1));
 renderer.setSize(W, H);
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
 renderer.toneMappingExposure = 0.8;
@@ -56,7 +53,7 @@ scene.fog = new THREE.Fog(0x8f6f6c, 40, 230);
 scene.add(new THREE.HemisphereLight(0xffd2b0, 0x2a2420, 0.3));
 const sun = new THREE.DirectionalLight(0xffa860, 2.4);
 sun.position.set(-40, 11, -46);
-sun.castShadow = true; sun.shadow.mapSize.set(low ? 2048 : 4096, low ? 2048 : 4096);
+sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048);
 Object.assign(sun.shadow.camera, { left: -42, right: 42, top: 42, bottom: -42, near: 1, far: 180 });
 sun.target.position.set(-2, 0, -12); scene.add(sun.target);
 sun.shadow.bias = -0.0003; sun.shadow.normalBias = 0.025; sun.shadow.radius = 3;
@@ -227,27 +224,6 @@ function plant(x, z, y = 0.4, s = 1) {
   const g = new THREE.Group(); g.position.set(x, y + 0.6 * s, z); world.add(g);
   for (let i = 0; i < 4; i++) leafClump(g, (rnd() - .5) * 0.25 * s, (0.35 + rnd() * 0.5) * s, (rnd() - .5) * 0.25 * s, 0.38 * s);
 }
-// the cars load after the house (their own loader), never on phones
-const draco = new DRACOLoader(); draco.setDecoderPath(base + 'draco/'); draco.setDecoderConfig({ type: 'js' });
-const gl = new GLTFLoader(); gl.setDRACOLoader(draco);
-function car(x, z, color, rot = 0) {
-  gl.load(base + 'car.json', g => {
-    const carAO = new THREE.TextureLoader().load(base + 'car_ao.webp');
-    const m = g.scene.children[0];
-    const body = new THREE.MeshPhysicalMaterial({ color, metalness: 0.9, roughness: 0.38, clearcoat: 1, clearcoatRoughness: 0.03 });
-    const det = new THREE.MeshStandardMaterial({ color: 0xd0d0d0, metalness: 1, roughness: 0.35 });
-    const glass = new THREE.MeshPhysicalMaterial({ color: 0x0b0d10, metalness: 0.4, roughness: 0, transparent: true, opacity: 0.82 });
-    m.getObjectByName('body').material = body;
-    for (const n of ['rim_fl', 'rim_fr', 'rim_rr', 'rim_rl', 'trim']) { const o = m.getObjectByName(n); if (o) o.material = det; }
-    const gl2 = m.getObjectByName('glass'); if (gl2) gl2.material = glass;
-    m.traverse(o => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } });
-    const ao = new THREE.Mesh(new THREE.PlaneGeometry(0.655 * 4, 1.3 * 4), new THREE.MeshBasicMaterial({ map: carAO, blending: THREE.MultiplyBlending, toneMapped: false, transparent: true }));
-    ao.rotation.x = -Math.PI / 2; ao.renderOrder = 2; m.add(ao);
-    m.position.set(x, 0.05, z); m.rotation.y = rot; world.add(m);
-    renderer.shadowMap.needsUpdate = true;
-  });
-}
-
 // indoor surfaces must not mirror the outdoor sky
 for (const [k, v] of [['marble', 0.12], ['ceiling', 0.3], ['wallPanel', 0.3], ['fabric', 0.3], ['fabricLight', 0.3], ['rug', 0.3], ['darkStone', 0.35]]) M[k].envMapIntensity = v;
 
@@ -278,9 +254,6 @@ tree(-15.5, 8, 1.1, 5.5); tree(14.5, 6, 1.2, 6); tree(15, -6, 1.3, 7); tree(-16,
 // distant neighbourhood: tree line and house silhouettes
 for (let i = 0; i < 38; i++) { const a = -Math.PI * 0.95 + i / 38 * Math.PI * 0.9, R = 55 + rnd() * 35; tree(Math.cos(a) * R, Math.sin(a) * R * 0.9 - 10, 1.6 + rnd() * 0.8, 4 + rnd() * 4, 12); }
 for (const [x, z, w, h] of [[-30, -34, 14, 8], [26, -30, 16, 9], [-8, -44, 18, 10], [44, -12, 12, 7], [-46, -6, 12, 7]]) B(x - w / 2, x + w / 2, 0, h, z - 6, z + 6, 'white');
-// cars under the carport
-const addCars = () => { car(-9.6, -2.2, 0x15171b, CAR_ROT); car(-5.6, -2.0, 0xb9bcc2, CAR_ROT); };
-
 // ================= BUILDING =================
 // Coordinates: x across the facade, y up, z toward the street. Main facade line z=0.
 const FL = 0.4;            // ground-floor level
@@ -727,6 +700,12 @@ for (const x of [-12.5, -2, 8.5]) bollard(x + 0.3, -29.9);
     const a = list[0], m = new THREE.Mesh(mergeGeometries(geos), a.material);
     m.castShadow = a.castShadow; m.receiveShadow = a.receiveShadow; m.renderOrder = a.renderOrder;
     m.matrixAutoUpdate = false; world.add(m);
+    // depth first: surfaces hidden behind a wall are then never painted
+    if (!a.material.transparent) {
+      const cutout = a.material.alphaTest > 0;
+      const d = new THREE.Mesh(m.geometry, new THREE.MeshBasicMaterial({ colorWrite: false, map: cutout ? a.material.map : null, alphaTest: a.material.alphaTest, side: a.material.side, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1 }));
+      d.renderOrder = -1; d.matrixAutoUpdate = false; world.add(d);
+    }
   }
   old.forEach(o => o.removeFromParent());
   // the sun never moves: one shadow render is enough
@@ -845,13 +824,9 @@ function frame() {
 }
 
 // ---------- post ----------
-const composer = new EffectComposer(renderer);
+const composer = new EffectComposer(renderer, new THREE.WebGLRenderTarget(W, H, { type: THREE.HalfFloatType, samples: 0 }));
+composer.setPixelRatio(renderer.getPixelRatio()); composer.setSize(W, H);
 composer.addPass(new RenderPass(scene, camera));
-const gtao = new GTAOPass(scene, camera, W, H);
-gtao.updateGtaoMaterial({ radius: 0.9, distanceExponent: 1.4, thickness: 1.5, scale: 1.1, samples: 10 });
-gtao.updatePdMaterial({ lumaPhi: 10, depthPhi: 2, normalPhi: 3, radius: 6, rings: 2, samples: 8 });
-gtao.blendIntensity = 1.0;
-gtao.enabled = !low; composer.addPass(gtao);
 const bloom = new UnrealBloomPass(new THREE.Vector2(W, H), 0.32, 0.6, 0.9);
 composer.addPass(bloom);
 composer.addPass(new OutputPass());
@@ -929,7 +904,7 @@ function goTo(i) {
 }
 
 // ---------- loop, with automatic quality ----------
-const cuts = [() => { gtao.enabled = false; }, () => { bloom.enabled = false; size(1); }, () => size(0.7)];
+const cuts = [() => { bloom.enabled = false; size(1); }, () => size(0.7)];
 function size(r) { renderer.setPixelRatio(r); composer.setPixelRatio(r); }
 let n = 0, sum = 0;
 function measure(dt) {
@@ -937,7 +912,7 @@ function measure(dt) {
   n++; if (n > 6) sum += dt;
   if (n < 36 && sum < 2500) return;
   const ms = sum / Math.max(1, n - 6); n = 0; sum = 0;
-  if (ms < 38) return;
+  if (ms < 30) return;
   if (cuts.length) cuts.shift()(); else if (ms > 110 && !explore) { cb.slow && cb.slow(); }
 }
 function tick(now) {
@@ -976,7 +951,6 @@ renderer.setRenderTarget(null);
 }
 performance.mark('villa-first-frame');
 ready = true; setTour(START); composer.render(); play(wanted);
-if (!low && cars) addCars();
 
 return {
   run: play, goTo,

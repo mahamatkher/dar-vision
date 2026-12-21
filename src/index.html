@@ -10,7 +10,7 @@
 <meta name="robots" content="noindex"><!-- à retirer à la mise en ligne définitive -->
 <link rel="icon" href="img/icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500&display=swap">
 <style>
 :root{color-scheme:light;--ink:#1a1a1e;--gold:#e2a53c;--soft:#5d5d64;--line:#d9d9d7;--g:max(20px,4vw)}
 *{box-sizing:border-box;min-width:0}
@@ -32,7 +32,7 @@ button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer;ba
 header{position:absolute;inset:0 0 auto;z-index:9;display:flex;align-items:center;gap:32px;padding:18px var(--g)}
 .logo{display:flex;align-items:center;gap:12px;margin-inline-end:auto;direction:ltr}.logo img{width:66px;background:none}.logo img+img{width:140px}
 nav{display:flex;gap:30px}nav a{padding:10px 0;font-size:16px;text-decoration:none;white-space:nowrap}nav a:hover,nav [aria-current]{text-decoration:underline;text-underline-offset:8px;text-decoration-thickness:2px;text-decoration-color:var(--gold)}
-.lang{display:flex}.lang button,#menu{min-width:44px;min-height:44px;font-size:15px;text-align:center}.lang button{opacity:.65}.lang [aria-pressed=true]{opacity:1;font-weight:600}#menu{display:none;font-weight:500}
+.lang{display:flex}.lang button,#menu{min-width:44px;min-height:44px;font-size:15px;text-align:center}.lang button{opacity:.65}.lang [aria-pressed=true]{opacity:1;font-weight:500}#menu{display:none;font-weight:500}
 .home header{color:#fff}
 
 #villa{position:relative;isolation:isolate;display:flex;flex-direction:column;justify-content:flex-end;min-height:max(620px,100svh);overflow:hidden;color:#fff;background:#2b2320}
@@ -121,7 +121,7 @@ dialog img{height:100%;object-fit:contain;background:none}dialog div{display:fle
   <p style="margin-top:26px"><a class="link" href="#a-propos" data-t="know">Notre façon de travailler</a></p></section>
 
  <section class="band"><div class="head"><h2 data-t="mrh">De la maquette au rendu</h2><p class="lead" data-t="mrp">Le même projet, à deux étapes. La maquette fixe les volumes, le rendu montre la pierre, la lumière et les plantations.</p></div>
-  <div class="pair"><figure><img class="fit" loading="lazy" src="img/maquette.webp" width="1080" height="461" alt=""><figcaption data-t="mr1">Maquette 3D</figcaption></figure><figure><img loading="lazy" src="img/hero.webp" srcset="img/hero-s.webp 640w,img/hero.webp 1280w" sizes="(max-width:760px) 100vw,50vw" width="1280" height="720" alt=""><figcaption data-t="mr2">Rendu du soir</figcaption></figure></div></section>
+  <div class="pair"><figure><img class="fit" loading="lazy" src="img/maquette.webp" width="1080" height="461" alt=""><figcaption data-t="mr1">Maquette 3D</figcaption></figure><figure><img loading="lazy" src="img/hero.webp" srcset="img/hero-s.webp 720w,img/hero.webp 1280w" sizes="(max-width:760px) 100vw,50vw" width="1280" height="720" alt=""><figcaption data-t="mr2">Rendu du soir</figcaption></figure></div></section>
 
  <section class="band"><div class="head"><h2 data-t="n3">Projets</h2><a class="link" href="#projets" data-t="see">Voir tous les projets</a></div><ul class="show" id="mos"></ul></section>
 
@@ -268,7 +268,7 @@ const KEYS=Object.keys(IMG);let L=0,at=0,touched=false;
 try{L=Math.max(0,LG.indexOf(localStorage.getItem("lang")))}catch(e){}
 all("[data-t]").forEach(e=>T[e.dataset.t].fr=e.textContent);
 const lab=k=>L?T[k][L-1]:T[k].fr;
-const pic=(k,s="50vw",c="")=>`<img ${c} loading="lazy" src="img/${k}-s.webp" srcset="img/${k}-s.webp 640w,img/${k}.webp 1000w" sizes="${s}" alt="">`;
+const pic=(k,s="50vw",c="")=>`<img ${c} loading="lazy" src="img/${k}-s.webp" srcset="img/${k}-s.webp 720w,img/${k}.webp 1000w" sizes="${s}" alt="">`;
 const tile=k=>`<li><button class="open" data-k="${k}">${pic(k)}<span>${esc(IMG[k][L])}</span></button></li>`;
 function calc(){
  const v=i=>$(i).value.trim(),lines=[W.hello[L],`${lab("f1")}: ${v("who")}`,`${lab("f2")}: ${v("town")}`,`${lab("f3")}: ${$("kind").selectedOptions[0].textContent}`];
@@ -314,8 +314,8 @@ $("nav").addEventListener("click",()=>nav(false));
 ["who","town","kind","area","floors","msg"].forEach(i=>$(i).addEventListener("input",calc));
 $("form").onsubmit=e=>{e.preventDefault();$("send").click()};
 $("send").onclick=e=>{touched=true;calc();if($("err").textContent){e.preventDefault();$($("who").value.trim()?"town":"who").focus()}};
-/* Villa 3D : démarre seule sur ordinateur avec bonne connexion, sinon au toucher */
-const net=navigator.connection||{},calm=matchMedia("(prefers-reduced-motion:reduce)").matches,small=matchMedia("(max-width:900px),(pointer:coarse)").matches;
+/* Villa 3D : image fixe au départ ; la 3D se charge seulement quand le visiteur la demande */
+const calm=matchMedia("(prefers-reduced-motion:reduce)").matches,small=matchMedia("(max-width:900px),(pointer:coarse)").matches;
 let v3=null,wait=null,dead=false,inView=true,room=-1,floor=2,mode="tour",from=null,asked=false;
 function label(){
  $("where").firstChild.textContent=(room<0?FRONT:VILLA[room])[L];$("where").lastChild.textContent=FLOOR[floor][L];
@@ -329,7 +329,7 @@ function fail(){dead=true;leave();$("villa").classList.remove("live");$("villa")
 function load3(){
  return wait||=(async()=>{$("load").hidden=false;
   try{const m=await import("./villa/villa.js");
-   v3=await m.start($("stage"),{low:small,reduce:calm,cars:!net.saveData,progress:p=>$("load").style.setProperty("--p",p*100+"%"),
+   v3=await m.start($("stage"),{low:small,reduce:calm,progress:p=>$("load").style.setProperty("--p",p*100+"%"),
     room:(i,f)=>{room=i;floor=f;label();const b=document.querySelector(`[data-r="${i}"]`),r=$("rooms");if(b)r.scrollBy({left:b.getBoundingClientRect().left-r.getBoundingClientRect().left-r.clientWidth/2+b.clientWidth/2,behavior:calm?"auto":"smooth"})},
     mode:x=>{mode=x;label()},slow:fail});
    $("load").hidden=true;$("villa").classList.add("live");v3.explore(document.body.classList.contains("exploring"));label();live();
@@ -351,8 +351,6 @@ addEventListener("keydown",e=>e.key=="Escape"&&leave());document.addEventListene
 new IntersectionObserver(e=>{inView=e[0].isIntersecting;live()}).observe($("villa"));
 addEventListener("hashchange",()=>{leave();live()});
 draw();go();
-if(!small&&!calm&&!net.saveData&&(!net.effectiveType||net.effectiveType=="4g")&&location.protocol!="file:"&&document.querySelector(".view.on").dataset.v=="accueil")
- addEventListener("load",()=>setTimeout(load3,600));
 }
 </script>
 </body>

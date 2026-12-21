@@ -11,9 +11,10 @@ find = lambda s: next(SRC.glob(f"*{s}.jpeg"))
 
 def save(im, name):
     im = im.convert("RGB")
-    im.save(OUT / f"{name}.webp", quality=80, method=6)
-    w = min(640, im.width)
-    im.resize((w, round(im.height * w / im.width)), Image.LANCZOS).save(OUT / f"{name}-s.webp", quality=76, method=6)
+    if im.width > 1000: im = im.resize((1000, round(im.height * 1000 / im.width)), Image.LANCZOS)
+    im.save(OUT / f"{name}.webp", quality=66, method=6)
+    w = min(720, im.width)
+    im.resize((w, round(im.height * w / im.width)), Image.LANCZOS).save(OUT / f"{name}-s.webp", quality=58, method=6)
     print(name, im.size)
 
 for name, t in {"entree": "2.39.30 AM", "pierre": "2.39.43 AM", "terrasse": "2.40.44 AM", "villa-soir": "2.41.09 AM",
@@ -33,7 +34,7 @@ alpha = np.clip((m - 7) / 22, 0, 1)
 logo = Image.fromarray(np.dstack([np.clip(a / np.maximum(alpha, .35)[..., None], 0, 255) * (alpha > 0)[..., None], alpha * 255]).astype("uint8"), "RGBA")
 for name, box, w in (("logo", (50, 78, 1230, 716), 720), ("mark", (255, 78, 1042, 456), 240), ("word", (84, 456, 1196, 586), 420)):
     c = logo.crop(box)
-    c.resize((w, round(c.height * w / c.width)), Image.LANCZOS).save(OUT / f"{name}.webp", quality=90, method=6)
+    c.resize((w, round(c.height * w / c.width)), Image.LANCZOS).save(OUT / f"{name}.webp", quality=78, method=6)
 c = Image.new("RGB", (256, 256), "white")
 k = logo.crop((255, 78, 1042, 456)).resize((232, 111), Image.LANCZOS)
 c.paste(k, (12, 72), k)
@@ -43,11 +44,11 @@ for name, t in (("video1", "2.46.30 AM"), ("video2", "2.43.42 AM")):
     f = next(SRC.glob(f"*{t}.mp4"))
     shutil.copy(f, OUT / f"{name}.mp4")
     ok, fr = cv2.VideoCapture(str(f)).read()
-    Image.fromarray(fr[:, :, ::-1]).save(OUT / f"{name}.webp", quality=80, method=6)
+    Image.fromarray(fr[:, :, ::-1]).save(OUT / f"{name}.webp", quality=66, method=6)
 
 # Logo pour fond sombre : le gris anthracite passe en blanc, l'or ne change pas
 for name in ("logo", "mark", "word"):
     p = np.asarray(Image.open(OUT / f"{name}.webp").convert("RGBA")).copy()
     c = p[..., :3].astype(int)
     p[(c.max(2) - c.min(2)) < 45, :3] = 255
-    Image.fromarray(p).save(OUT / f"{name}-w.webp", quality=90, method=6)
+    Image.fromarray(p).save(OUT / f"{name}-w.webp", quality=78, method=6)
