@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<!-- © 2026 Dar Vision. Tous droits réservés. -->
+<html lang="fr" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dar Vision construction</title>
+<meta name="description" content="Dar Vision, Construction Engineering : villas et intérieurs, de la maquette 3D au chantier.">
+<meta name="author" content="Dar Vision"><meta name="copyright" content="© 2026 Dar Vision">
+<meta name="robots" content="noindex"><!-- à retirer à la mise en ligne définitive -->
+<link rel="icon" href="img/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light;--ink:#1a1a1e;--gold:#e2a53c;--soft:#5d5d64;--line:#d9d9d7;--g:max(20px,4vw)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#fff;color:var(--ink);font:17px/1.6 Alexandria,"Segoe UI",Tahoma,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul,ol,figure{margin:0;padding:0}ul,ol{list-style:none}
+h1,h2,h3,.say{font-weight:500;letter-spacing:-.035em;text-wrap:balance}
+h1{font-size:clamp(44px,8vw,128px);line-height:.98}h2{font-size:clamp(32px,4.6vw,72px);line-height:1.04}h3{font-size:clamp(21px,1.9vw,28px);line-height:1.2;letter-spacing:-.02em}
+.say{font-size:clamp(25px,3.1vw,48px);line-height:1.22;max-width:25em}
+:lang(ar) :is(h1,h2,h3,.say){letter-spacing:0;line-height:1.35}
+a{color:inherit}img,video{display:block;width:100%;height:auto}img{background:#ececea;object-fit:cover}
+button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer;background:none;border:0;padding:0;text-align:start}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px;box-shadow:0 0 0 3px var(--ink)}
+.band{padding:clamp(72px,10vw,168px) var(--g) 0}.soft{color:var(--soft)}.lead{max-width:46ch;color:var(--soft)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:12px 30px;background:var(--gold);color:var(--ink);font-weight:500;line-height:1.3;text-decoration:none;transition:background .2s}.btn:hover{background:#f2bd60}
+.link{display:inline-block;padding:10px 0;font-weight:500;text-underline-offset:7px;text-decoration-thickness:2px;text-decoration-color:var(--gold)}.link:hover{text-decoration-color:currentColor}
+.view{display:none}.view.on{display:block}
+.head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px 40px;margin-bottom:clamp(32px,4vw,64px)}
+
+header{position:absolute;inset:0 0 auto;z-index:9;display:flex;align-items:center;gap:32px;padding:18px var(--g)}
+.logo{display:flex;align-items:center;gap:12px;margin-inline-end:auto;direction:ltr}.logo img{width:66px;background:none}.logo img+img{width:140px}
+nav{display:flex;gap:30px}nav a{padding:10px 0;font-size:16px;text-decoration:none;white-space:nowrap}nav a:hover,nav [aria-current]{text-decoration:underline;text-underline-offset:8px;text-decoration-thickness:2px;text-decoration-color:var(--gold)}
+.lang{display:flex}.lang button,#menu{min-width:44px;min-height:44px;font-size:15px;text-align:center}.lang button{opacity:.65}.lang [aria-pressed=true]{opacity:1;font-weight:600}#menu{display:none;font-weight:500}
+.home header{color:#fff}
+
+#villa{position:relative;isolation:isolate;display:flex;flex-direction:column;justify-content:flex-end;min-height:max(620px,100svh);overflow:hidden;color:#fff;background:#2b2320}
+#villa picture,.stage,#villa picture img,.stage canvas{position:absolute;inset:0;width:100%;height:100%}#villa picture,.stage{z-index:-2}
+.stage canvas{display:block;transition:opacity .25s}.stage{opacity:0;transition:opacity .8s}.live .stage{opacity:1}
+#villa::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(0deg,#141416f5,#141416c7 26%,#14141600 56%),linear-gradient(#14141680,#14141600 120px)}
+.open3{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:28px 60px;padding:0 var(--g) 30px}
+#villa h1{font-size:clamp(38px,5.7vw,96px);max-width:11.5em}.open3 div{display:grid;gap:18px;justify-items:start;max-width:19em}
+.bar{display:flex;align-items:center;gap:28px;padding:0 var(--g)}#where{margin-inline-end:auto;line-height:1.3}#where b{display:block;font-weight:500;font-size:clamp(28px,4vw,60px);letter-spacing:-.03em}:lang(ar) #where b{letter-spacing:0}
+.bar,.hint{display:none}.bar button{min-height:48px;font-weight:500;text-decoration:underline;text-underline-offset:7px;text-decoration-color:#ffffff66}.bar button:hover,.bar [aria-pressed=true]{text-decoration-color:var(--gold);text-decoration-thickness:2px}
+.hint{padding:6px var(--g) 14px;font-size:15px;color:#d4d4d6}
+.rooms{display:flex;gap:30px;overflow-x:auto;margin:0 var(--g);border-top:1px solid #ffffff47;scrollbar-width:none}
+.rooms button{flex:none;min-height:62px;font-size:16px;color:#d4d4d6;box-shadow:inset 0 0 #0000;transition:color .2s}.rooms button:hover{color:#fff}.rooms [aria-pressed=true]{color:#fff;font-weight:500;box-shadow:inset 0 3px var(--gold)}.rooms button:focus-visible{outline-offset:-4px}
+#load{padding:0 var(--g) 14px;font-size:15px}#load i{display:block;height:2px;margin-top:8px;background:linear-gradient(var(--gold),var(--gold)) 0/var(--p,0%) 100% no-repeat #ffffff30}#load[hidden],.dead #load i{display:none}
+.exploring{overflow:hidden}.exploring header,.exploring .open3{display:none}.exploring #villa{position:fixed;inset:0;z-index:20;min-height:0}
+.exploring #villa::after{background:linear-gradient(0deg,#141416e6,#14141600 280px)}.exploring .stage{cursor:grab}.exploring .stage:active{cursor:grabbing}.exploring .bar{display:flex}.exploring .hint{display:block}
+
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:clamp(12px,1.6vw,28px)}.pair img{aspect-ratio:3/2}.pair .fit{outline:1px solid var(--line);outline-offset:-1px}
+figcaption{margin-top:14px;font-weight:500}figcaption span{display:block;font-weight:400;color:var(--soft)}
+.show{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(40px,6vw,104px) clamp(12px,1.6vw,28px)}
+.show li:nth-child(4n+1){grid-column:1/8}.show li:nth-child(4n+2){grid-column:9/13;align-self:end}.show li:nth-child(4n+3){grid-column:1/5}.show li:nth-child(4n){grid-column:6/13}
+.show li:nth-child(4n+1) img,.show li:nth-child(4n) img{aspect-ratio:8/7}.show li:nth-child(4n+2) img,.show li:nth-child(4n+3) img{aspect-ratio:3/4}
+.open{display:block;width:100%}.open span{display:block;margin-top:14px;font-weight:500}.open:hover span{text-decoration:underline;text-decoration-color:var(--gold);text-decoration-thickness:2px;text-underline-offset:6px}
+.does{display:grid;grid-template-columns:7fr 4fr;gap:clamp(32px,8vw,140px);align-items:start}.does>img{position:sticky;top:32px;aspect-ratio:4/5}
+.spec li{display:grid;grid-template-columns:1fr 1fr;gap:6px 32px;align-items:baseline;padding:clamp(18px,2vw,30px) 0;border-top:1px solid var(--line)}.spec li:last-child{border-bottom:1px solid var(--line)}
+.spec h3{font-size:clamp(24px,2.5vw,40px)}.spec p{color:var(--soft)}.spec li:hover h3{text-decoration:underline;text-decoration-color:var(--gold);text-decoration-thickness:3px;text-underline-offset:9px}
+
+.page{padding:clamp(150px,17vw,260px) var(--g) clamp(28px,4vw,60px)}.page+*{padding-top:0}
+.half{display:grid;grid-template-columns:5fr 6fr;gap:clamp(32px,7vw,120px);align-items:end}.half img{aspect-ratio:4/5}
+.tick{margin-top:40px}.tick li{padding:14px 0;border-top:1px solid var(--line);font-weight:500}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,1.6vw,28px)}.cards img{aspect-ratio:1;margin-bottom:20px}.cards p,.steps p{color:var(--soft);margin-top:8px;max-width:34ch}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:40px clamp(20px,3vw,56px)}.steps b{display:block;font-weight:500;font-size:clamp(56px,7vw,112px);line-height:1;letter-spacing:-.05em;color:var(--gold);margin-bottom:22px}
+.vid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(12px,1.6vw,28px)}.vid video{aspect-ratio:4/3;object-fit:cover;background:#000}
+.rows{display:grid;gap:clamp(80px,10vw,170px)}.rows li{display:grid;grid-template-columns:7fr 4fr;gap:clamp(24px,5vw,90px);align-items:end}.rows .big{aspect-ratio:1}.rows .inset{aspect-ratio:4/3;margin-bottom:36px}
+.rows li:nth-child(even){grid-template-columns:4fr 7fr}.rows li:nth-child(even) .open{order:2}.rows .lead{margin:18px 0 22px}.dot li{padding:12px 0;border-top:1px solid var(--line)}
+.more{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,1.6vw,28px)}.more img{aspect-ratio:4/5}
+
+.ask{display:grid;grid-template-columns:7fr 4fr;gap:clamp(48px,8vw,140px);align-items:start}.f{display:grid;gap:30px}.two{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:end}
+label{display:block;font-weight:500;font-size:15px}input,select,textarea{width:100%;min-height:52px;padding:10px 0;border:0;border-bottom:1px solid #7d7d84;border-radius:0;background:#fff;font-size:20px}:is(input,select,textarea):focus{outline:0;box-shadow:0 2px var(--gold);border-color:var(--gold)}textarea{min-height:110px;resize:vertical}
+.reach li{padding:18px 0;border-top:1px solid var(--line);overflow-wrap:anywhere}.reach h3{font-size:15px;letter-spacing:0}.reach p{font-size:20px}
+.note{font-size:15px;color:var(--soft)}#err{color:#a5170b;font-weight:500}#err:empty{display:none}
+
+#last{margin-top:clamp(90px,11vw,180px);padding:clamp(48px,6vw,96px) var(--g);background:var(--gold)}#last[hidden]{display:none}#last h2{font-size:clamp(44px,8.6vw,140px);line-height:.98}:lang(ar) #last h2{line-height:1.3}
+#last div{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:28px 60px;margin-top:clamp(28px,4vw,64px)}#last p{max-width:32em;font-size:19px}#last .btn{background:var(--ink);color:#fff}#last .btn:hover{background:#3a3a42}
+footer{padding:clamp(48px,6vw,96px) var(--g) 28px;background:var(--ink);color:#fff}#last[hidden]+footer{margin-top:clamp(90px,11vw,180px)}
+.foot{display:grid;grid-template-columns:2fr 1fr 1.3fr 1.5fr;gap:40px}.foot img{width:min(260px,100%);background:none}.foot h3{font-size:16px;letter-spacing:0;margin-bottom:10px}.foot li{font-size:16px;color:#cfcfd3}.foot a{display:inline-block;padding:6px 0;text-decoration:none}.foot a:hover{color:#fff;text-decoration:underline}
+.legal{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 30px;margin-top:clamp(48px,6vw,90px);font-size:14px;color:#b9b9bf}
+
+dialog{border:0;padding:0;width:100vw;height:100dvh;max-width:none;max-height:none;background:#111113;color:#fff}dialog[open]{display:grid;grid-template-rows:minmax(0,1fr) auto}
+dialog img{height:100%;object-fit:contain;background:none}dialog div{display:flex;align-items:center;gap:8px;padding:10px var(--g)}dialog p{margin-inline-end:auto}dialog button{min-width:48px;min-height:48px;font-size:26px;text-align:center}dialog button:hover{color:var(--gold)}
+
+@media(min-width:1061px){.open3{flex-wrap:nowrap}.open3 div{flex:none}}
+@media(max-width:1060px){
+ #menu{display:block}header{gap:6px}nav{display:none;position:absolute;top:100%;inset-inline:0;background:#fff;color:var(--ink);flex-direction:column;gap:0;padding:6px var(--g) 20px;border-bottom:1px solid var(--line)}nav.open{display:flex}nav a{padding:13px 0;font-size:24px}
+ .foot{grid-template-columns:1fr 1fr}
+}
+@media(max-width:760px){
+ .logo{gap:8px}.logo img{width:46px}.logo img+img{width:92px}.lang button{min-width:38px}
+ .does,.half,.ask,.rows li,.rows li:nth-child(even),.pair,.vid{grid-template-columns:minmax(0,1fr)}.rows li:nth-child(even) .open{order:0}.does>img{display:none}.cards{grid-template-columns:minmax(0,1fr);gap:44px}.cards img{aspect-ratio:4/3}
+ .steps,.more{grid-template-columns:1fr 1fr}.pair,.vid{gap:32px}.spec li{grid-template-columns:minmax(0,1fr)}
+ .show li:nth-child(n){grid-column:1/-1}.show li:nth-child(4n+2){grid-column:3/-1}.show li:nth-child(4n+3){grid-column:1/11}
+ .open3{padding-bottom:22px}.open3 div{gap:12px;max-width:none}.open3 .soft3{display:none}.bar{flex-wrap:wrap;gap:0 24px}#where{flex-basis:100%}.rooms{gap:24px}
+}
+@media(max-width:460px){.two,.foot{grid-template-columns:minmax(0,1fr)}.btn{width:100%}.open3 div{width:100%}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body class="home">
+<header>
+ <a class="logo" href="#accueil" aria-label="Dar Vision"><img id="lm" src="img/mark-w.webp" width="240" height="115" alt=""><img id="lw" src="img/word-w.webp" width="420" height="49" alt=""></a>
+ <nav id="nav"><a href="#accueil" data-t="n0">Accueil</a><a href="#a-propos" data-t="n1">À propos</a><a href="#services" data-t="n2">Services</a><a href="#projets" data-t="n3">Projets</a><a href="#contact" data-t="n4">Contact</a></nav>
+ <div class="lang" role="group" aria-label="Langue"><button data-l="fr" aria-label="Français">FR</button><button data-l="ar" aria-label="العربية" lang="ar">عربي</button></div>
+ <button id="menu" aria-expanded="false" aria-controls="nav" data-t="menu">Menu</button>
+</header>
+
+<main>
+<div class="view on" data-v="accueil">
+ <section id="villa"><picture><source media="(max-width:900px)" srcset="img/villa3d-s.webp"><img src="img/villa3d.webp" fetchpriority="high" alt=""></picture><div class="stage" id="stage"></div>
+  <div class="open3"><h1 data-t="h1">Votre villa, visible en 3D avant le premier mur</h1>
+   <div><p class="soft3" data-t="hp">Entrez dans la villa A-01, pièce par pièce, comme si elle était déjà construite.</p><button class="btn" id="enter" data-t="go3">Visiter la villa en 3D</button></div></div>
+  <div class="bar"><p id="where" aria-live="polite"><b></b><span></span></p><button id="auto" data-t="au">Visite guidée</button><button id="quit" data-t="qt">Quitter la visite</button></div>
+  <p class="hint" data-t="hi">Glissez pour regarder autour de vous</p><p id="load" role="status" hidden><span></span><i></i></p>
+  <div class="rooms" id="rooms" role="group"></div></section>
+
+ <section class="band"><p class="say" data-t="ap">Dar Vision est une entreprise d’ingénierie de la construction. Nous dessinons la villa en trois dimensions avant de la construire. Changer un mur sur la maquette coûte peu. Le changer sur le chantier coûte cher.</p>
+  <p style="margin-top:26px"><a class="link" href="#a-propos" data-t="know">Notre façon de travailler</a></p></section>
+
+ <section class="band"><div class="head"><h2 data-t="mrh">De la maquette au rendu</h2><p class="lead" data-t="mrp">Le même projet, à deux étapes. La maquette fixe les volumes, le rendu montre la pierre, la lumière et les plantations.</p></div>
+  <div class="pair"><figure><img class="fit" loading="lazy" src="img/maquette.webp" width="1080" height="461" alt=""><figcaption data-t="mr1">Maquette 3D</figcaption></figure><figure><img loading="lazy" src="img/hero.webp" srcset="img/hero-s.webp 640w,img/hero.webp 1280w" sizes="(max-width:760px) 100vw,50vw" width="1280" height="720" alt=""><figcaption data-t="mr2">Rendu du soir</figcaption></figure></div></section>
+
+ <section class="band"><div class="head"><h2 data-t="n3">Projets</h2><a class="link" href="#projets" data-t="see">Voir tous les projets</a></div><ul class="show" id="mos"></ul></section>
+
+ <section class="band"><div class="head"><h2 data-t="sh">Ce que nous faisons</h2></div><div class="does"><ul class="spec" data-spec></ul><img id="peek" loading="lazy" src="img/villa-jour.webp" alt=""></div></section>
+ <section class="band" id="rev" hidden><div class="head"><h2 data-t="rh">Ce que disent nos clients</h2></div><ul class="cards" id="reviews"></ul></section>
+</div>
+
+<div class="view" data-v="a-propos">
+ <section class="page"><h1 data-t="n1">À propos</h1></section>
+ <section class="band"><div class="half"><img loading="lazy" src="img/villa-soir.webp" width="864" height="1152" alt=""><div><p class="say" data-t="wp">Nous partons de votre terrain et de vos besoins. La maquette fixe les volumes, les ouvertures et la toiture. Le rendu montre ensuite les matériaux et la lumière.</p><ul class="tick" id="tick"></ul></div></div></section>
+ <section class="band"><div class="head"><h2 data-t="oh">Ce que vous recevez</h2><p class="lead" data-t="op">De quoi décider avec votre famille ou vos associés.</p></div><ul class="cards" id="cards"></ul></section>
+ <section class="band" id="teamBox" hidden><div class="head"><h2 data-t="th">Notre équipe</h2></div><ul class="cards" id="team"></ul></section>
+</div>
+
+<div class="view" data-v="services">
+ <section class="page"><h1 data-t="n2">Services</h1></section>
+ <section class="band"><ul class="spec" data-spec></ul></section>
+ <section class="band"><div class="head"><h2 data-t="eh">Les étapes de votre projet</h2></div><ol class="steps" id="steps"></ol></section>
+ <section class="band"><div class="vid"><figure><video controls playsinline preload="none" poster="img/video1.webp" src="img/video1.mp4"></video><figcaption data-t="v1">Villa avec terrasse sur le toit, 10 secondes</figcaption></figure>
+  <figure><video controls playsinline preload="none" poster="img/video2.webp" src="img/video2.mp4"></video><figcaption data-t="v2">Villa à étage et portail en bois, 10 secondes</figcaption></figure></div></section>
+</div>
+
+<div class="view" data-v="projets">
+ <section class="page"><h1 data-t="n3">Projets</h1></section>
+ <section class="band"><ul class="rows" id="rows"></ul></section>
+ <section class="band"><div class="head"><h2 data-t="mh">Autres images</h2></div><ul class="more" id="more"></ul></section>
+</div>
+
+<div class="view" data-v="contact">
+ <section class="page"><h1 data-t="n4">Contact</h1></section>
+ <section class="band"><div class="ask"><form class="f" id="form" novalidate><p class="say" data-t="qp">Indiquez la ville, la surface et le nombre de niveaux. Nous revenons vers vous avec des questions précises.</p>
+   <div class="two"><div><label for="who" data-t="f1">Votre nom</label><input id="who" autocomplete="name"></div><div><label for="town" data-t="f2">Ville du projet</label><input id="town"></div></div>
+   <div><label for="kind" data-t="f3">Votre besoin</label><select id="kind"></select></div>
+   <div class="two"><div><label for="area" data-t="f5">Surface en m²</label><input id="area" inputmode="numeric"></div><div><label for="floors" data-t="f6">Niveaux</label><select id="floors"><option>1</option><option>2</option><option>3</option><option>4</option></select></div></div>
+   <div><label for="msg" data-t="f4">Votre projet</label><textarea id="msg"></textarea></div><p id="err" role="alert"></p>
+   <div><a class="btn" id="send" href="https://wa.me/" target="_blank" rel="noopener" data-t="snd">Envoyer par WhatsApp</a></div>
+   <p class="note" data-t="fn">WhatsApp s’ouvre avec votre message. Vous le relisez avant de l’envoyer.</p></form>
+  <ul class="reach" id="reach"></ul></div></section>
+</div>
+</main>
+
+<section id="last"><h2 data-t="ch">Vous avez un terrain ?</h2><div><p data-t="cp">Donnez-nous la ville, la surface et le nombre de niveaux.</p><a class="btn" href="#contact" data-t="cta">Parler de mon projet</a></div></section>
+<footer><div class="foot">
+ <div><img loading="lazy" src="img/logo-w.webp" width="720" height="389" alt="Dar Vision, Construction Engineering. Build Today ... A Better Tomorrow"></div>
+ <div><h3 data-t="g1">Entreprise</h3><ul><li><a href="#a-propos" data-t="n1">À propos</a></li><li><a href="#services" data-t="n2">Services</a></li><li><a href="#projets" data-t="n3">Projets</a></li></ul></div>
+ <div><h3 data-t="n2">Services</h3><ul id="fserv"></ul></div>
+ <div><h3 data-t="n4">Contact</h3><ul id="freach"></ul></div></div>
+ <div class="legal"><span data-t="copy">© 2026 Dar Vision. Tous droits réservés.</span><span data-t="fs">Les images de ce site sont des rendus et des maquettes 3D, pas des photos de chantiers terminés.</span></div></footer>
+
+<dialog id="box" aria-label="Image"><img id="big" alt=""><div><p id="cap"></p><button id="prev" aria-label="Image précédente">‹</button><button id="next" aria-label="Image suivante">›</button><button id="shut" aria-label="Fermer">×</button></div></dialog>
+
+<script>
+/* ===== 1. À COMPLÉTER ===== */
+const SITE = {
+  whatsapp: "",   // ex. "23566XXXXXX" sans + ni espaces. Vide = le visiteur choisit le contact dans WhatsApp
+  phone: "", email: "",
+  address: ["", ""]   // français, arabe
+};
+// Ces deux sections restent cachées tant qu'elles sont vides. Vrais noms et vrais avis uniquement.
+const TEAM = [];      // {photo:"img/nom.webp", name:"", role:["fr","ar"]}
+const REVIEWS = [];   // {name:"", role:["fr","ar"], text:["fr","ar"]}
+
+/* Textes : [français, arabe]. Fichiers dans img/ : nom.webp et nom-s.webp */
+const IMG = {
+  "arcades":["Villa classique à arcades","فيلا كلاسيكية بأقواس"],
+  "villa-soir":["Villa vitrée au crépuscule","فيلا بواجهة زجاجية عند الغروب"],
+  "entree":["Villa à entrée monumentale","فيلا بمدخل عالٍ"],
+  "balcons":["Résidence à balcons plantés","مبنى سكني بشرفات مزروعة"],
+  "salon":["Salon en marbre clair","صالة برخام فاتح"],
+  "pierre":["Villa blanche et pierre grise","فيلا بيضاء بحجر رمادي"],
+  "villa-jour":["Villa vitrée de jour","فيلا بواجهة زجاجية نهارًا"],
+  "villa-salon":["Séjour sur deux niveaux","صالة بارتفاع طابقين"],
+  "terrasse":["Villa avec terrasse sur le toit","فيلا بشرفة على السطح"],
+  "maquette":["Maquette 3D","مجسم ثلاثي الأبعاد"],
+  "plan3d":["Maquette 3D avec clôture et jardin","مجسم مع السور والحديقة"]
+};
+const MOSAIC = ["arcades","villa-soir","terrasse","balcons"], PEEK = ["villa-jour","arcades","salon","plan3d","maquette","pierre"], MORE = ["pierre","entree","balcons","salon"];
+const PROJECTS = [
+  {img:"villa-jour",inset:"villa-salon",kind:["Villa et intérieur","فيلا وتصميم داخلي"],t:["Villa vitrée","فيلا بواجهة زجاجية"],
+   d:["Une grande baie vitrée éclaire un séjour sur deux niveaux. La pierre de la façade continue à l’intérieur.","واجهة زجاجية كبيرة تضيء صالة بارتفاع طابقين، ويمتد حجر الواجهة إلى الداخل."],
+   l:[["Séjour sur deux niveaux","صالة بارتفاع طابقين"],["Balcons vitrés de chaque côté","شرفات زجاجية على الجانبين"],["Bassin devant l’entrée","حوض ماء أمام المدخل"]]},
+  {img:"terrasse",inset:"maquette",kind:["Villa, maquette et rendu","فيلا، مجسم وصورة"],t:["Villa à toit-terrasse","فيلا بشرفة على السطح"],
+   d:["Le toit devient un salon d’extérieur sous une pergola. Les lignes de lumière soulignent la façade le soir.","يتحول السطح إلى جلسة خارجية تحت مظلة، وتبرز خطوط الإضاءة الواجهة مساءً."],
+   l:[["Salon d’extérieur sur le toit","جلسة خارجية على السطح"],["Panneau ajouré contre le soleil","لوح مخرّم للحماية من الشمس"],["Éclairage de façade intégré","إضاءة مدمجة في الواجهة"]]},
+  {img:"arcades",kind:["Villa classique","فيلا كلاسيكية"],t:["Villa à arcades","فيلا بأقواس"],
+   d:["Des arcs, des colonnes et des frises sculptées, avec de grandes fenêtres sombres et une clôture assortie.","أقواس وأعمدة وزخارف منحوتة، مع نوافذ داكنة كبيرة وسور متناسق."],
+   l:[["Arcs et colonnes en façade","أقواس وأعمدة في الواجهة"],["Grand panneau ajouré","لوح مخرّم كبير"],["Clôture dans le même style","سور بالطراز نفسه"]]}
+];
+const SPEC = [
+  [["Villas","الفلل"],["Plans et volumes adaptés au terrain.","مخططات وأحجام تناسب الأرض."]],
+  [["Façades","الواجهات"],["Pierre, bois, panneaux ajourés, éclairage.","حجر وخشب وألواح مخرّمة وإضاءة."]],
+  [["Intérieurs","التصميم الداخلي"],["Séjours, faux plafonds et matériaux.","الصالات والأسقف والمواد."]],
+  [["Clôtures et jardins","الأسوار والحدائق"],["Portail, allées, plantations, parking.","البوابة والممرات والزرع والموقف."]],
+  [["Maquettes et rendus 3D","مجسمات وصور ثلاثية الأبعاد"],["Images de jour, de nuit et vidéos.","صور نهارية وليلية ومقاطع فيديو."]],
+  [["Construction","البناء"],["Du gros œuvre aux finitions.","من الهيكل إلى التشطيب."]]
+];
+const TICK = [["Maquette avant travaux","مجسم قبل الأشغال"],["Façade et intérieur","الواجهة والداخل"],["Vues de jour et de nuit","مناظر نهارية وليلية"],["Échanges sur WhatsApp","تواصل عبر واتساب"]];
+const CARDS = [
+  ["plan3d",["La maquette 3D","المجسم ثلاثي الأبعاد"],["Le terrain, la clôture, les niveaux et les ouvertures, sous tous les angles.","الأرض والسور والطوابق والفتحات من كل الزوايا."]],
+  ["terrasse",["Les rendus","الصور النهائية"],["La façade avec ses matériaux et son éclairage, de jour comme de nuit.","الواجهة بموادها وإضاءتها نهارًا وليلاً."]],
+  ["salon",["Les vues intérieures","المناظر الداخلية"],["Le séjour, le plafond, le sol et les meubles à la bonne échelle.","الصالة والسقف والأرضية والأثاث بالمقياس الصحيح."]]
+];
+const STEPS = [
+  [["Échange","النقاش"],["Votre terrain, vos besoins et votre budget.","أرضك واحتياجاتك وميزانيتك."]],
+  [["Maquette","المجسم"],["Les volumes et les pièces, à corriger ensemble.","الأحجام والغرف نعدّلها معًا."]],
+  [["Rendu","الصورة النهائية"],["Les matériaux, la lumière et le jardin.","المواد والإضاءة والحديقة."]],
+  [["Chantier","الورشة"],["Les travaux suivent le projet que vous avez validé.","تتبع الأشغال التصميم الذي اعتمدته."]]
+];
+/* Pièces de la villa 3D, même ordre que ROOMS dans src/villa.js */
+const VILLA = [["Mezzanine","الميزانين"],["Grand salon","الصالة الكبرى"],["Salle à manger","غرفة الطعام"],["Cuisine","المطبخ"],["Majlis","المجلس"],["Suite d’amis","جناح الضيوف"],["Galerie","الرواق"],["Chambre principale","غرفة النوم الرئيسية"],["Bain et dressing","الحمّام وغرفة الملابس"],["Couloir de l’étage","ممر الطابق الأول"],["Chambre 2","غرفة النوم 2"],["Chambre 3","غرفة النوم 3"],["Salon familial","صالة العائلة"],["Balcon","الشرفة"],["Jardin et piscine","الحديقة والمسبح"]];
+const ORDER = [-1,1,4,2,3,5,6,0,7,8,10,11,12,13,14,9], FRONT = ["Vue de face","الواجهة"];
+const FLOOR = [["Rez-de-chaussée","الطابق الأرضي"],["Premier étage","الطابق الأول"],["Extérieur","الخارج"]];
+const T = {
+ mrh:["من المجسم إلى الصورة"],mrp:["المشروع نفسه في مرحلتين. يحدد المجسم الأحجام، وتُظهر الصورة الحجر والإضاءة والزرع."],mr1:["مجسم ثلاثي الأبعاد"],mr2:["صورة مسائية"],
+ go3:["تجوّل في الفيلا بالأبعاد الثلاثية"],au:["جولة موجّهة"],qt:["إنهاء الجولة"],
+ hi:["اسحب للنظر حولك"],
+ n0:["الرئيسية"],n1:["من نحن"],n2:["خدماتنا"],n3:["مشاريعنا"],n4:["اتصل بنا"],menu:["القائمة"],
+ cta:["ناقش مشروعي"],see:["شاهد كل المشاريع"],know:["طريقة عملنا"],
+ h1:["شاهد فيلتك بالأبعاد الثلاثية قبل بناء أول جدار"],
+ hp:["ادخل فيلا A-01 غرفة بعد غرفة كأنها بُنيت بالفعل."],
+ 
+ wp:["ننطلق من أرضك واحتياجاتك. يحدد المجسم الأحجام والفتحات والسقف، ثم تُظهر الصورة المواد والإضاءة."],
+ ch:["هل لديك قطعة أرض؟"],cp:["أخبرنا بالمدينة والمساحة وعدد الطوابق."],
+ sh:["مجالاتنا"],
+ rh:["ماذا يقول عملاؤنا"],
+ ap:["دار فيجن شركة هندسة إنشائية. نرسم الفيلا بالأبعاد الثلاثية قبل بنائها. تغيير جدار في المجسم قليل التكلفة، أما تغييره في الورشة فمكلف."],
+ oh:["ماذا تستلم"],op:["ما تحتاجه لتقرر مع عائلتك أو شركائك."],th:["فريقنا"],
+ eh:["مراحل مشروعك"],v1:["فيلا بشرفة على السطح، 10 ثوانٍ"],v2:["فيلا من طابقين ببوابة خشبية، 10 ثوانٍ"],
+ mh:["صور أخرى"],qp:["اذكر المدينة والمساحة وعدد الطوابق، وسنعود إليك بأسئلة محددة."],
+ f1:["اسمك"],f2:["مدينة المشروع"],f3:["ما تحتاجه"],f4:["مشروعك"],f5:["المساحة بالمتر المربع"],f6:["عدد الطوابق"],
+ snd:["أرسل عبر واتساب"],fn:["يفتح واتساب مع رسالتك، ويمكنك مراجعتها قبل الإرسال."],
+ g1:["الشركة"],
+ copy:["© 2026 دار فيجن. جميع الحقوق محفوظة."],
+ fs:["صور هذا الموقع مجسمات وتصاميم ثلاثية الأبعاد وليست صورًا لمبانٍ منجزة."]
+};
+const W = {need:["Indiquez votre nom et la ville du projet.","اكتب اسمك ومدينة المشروع."],
+ hello:["Bonjour Dar Vision, je souhaite parler d’un projet.","السلام عليكم دار فيجن، أريد مناقشة مشروع."],todo:["à compléter","يُستكمل"],l3:["Chargement de la villa 3D","جارٍ تحميل الفيلا"],no3:["La 3D ne s’affiche pas sur cet appareil. Les images restent disponibles dans Projets.","العرض ثلاثي الأبعاد لا يعمل على هذا الجهاز. الصور متاحة في صفحة مشاريعنا."],zoom:["Agrandir l’image","تكبير الصورة"]};
+const REACH = [["Téléphone","الهاتف"],["Adresse","العنوان"],["E-mail","البريد الإلكتروني"],["WhatsApp","واتساب"]];
+
+/* ===== 2. FONCTIONNEMENT ===== */
+{
+const $=i=>document.getElementById(i),all=q=>document.querySelectorAll(q),LG=["fr","ar"],esc=s=>String(s).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt()+";");
+const KEYS=Object.keys(IMG);let L=0,at=0,touched=false;
+try{L=Math.max(0,LG.indexOf(localStorage.getItem("lang")))}catch(e){}
+all("[data-t]").forEach(e=>T[e.dataset.t].fr=e.textContent);
+const lab=k=>L?T[k][L-1]:T[k].fr;
+const pic=(k,s="50vw",c="")=>`<img ${c} loading="lazy" src="img/${k}-s.webp" srcset="img/${k}-s.webp 640w,img/${k}.webp 1000w" sizes="${s}" alt="">`;
+const tile=k=>`<li><button class="open" data-k="${k}">${pic(k)}<span>${esc(IMG[k][L])}</span></button></li>`;
+function calc(){
+ const v=i=>$(i).value.trim(),lines=[W.hello[L],`${lab("f1")}: ${v("who")}`,`${lab("f2")}: ${v("town")}`,`${lab("f3")}: ${$("kind").selectedOptions[0].textContent}`];
+ if(v("area"))lines.push(`${lab("f5")}: ${v("area")}`);
+ lines.push(`${lab("f6")}: ${v("floors")}`);if(v("msg"))lines.push(v("msg"));
+ $("send").href=`https://wa.me/${SITE.whatsapp.replace(/\D/g,"")}?text=${encodeURIComponent(lines.join("\n"))}`;
+ if(touched)$("err").textContent=v("who")&&v("town")?"":W.need[L];
+}
+function draw(){
+ const h=document.documentElement;h.lang=LG[L];h.dir=L==1?"rtl":"ltr";
+ all("[data-t]").forEach(e=>e.textContent=lab(e.dataset.t));
+ all("[data-l]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.l==LG[L]));
+ all("[data-spec]").forEach(u=>u.innerHTML=SPEC.map(([t,p])=>`<li><h3>${esc(t[L])}</h3><p>${esc(p[L])}</p></li>`).join(""));
+ $("mos").innerHTML=MOSAIC.map(tile).join("");$("more").innerHTML=MORE.map(tile).join("");
+ $("tick").innerHTML=TICK.map(t=>`<li>${esc(t[L])}</li>`).join("");
+ $("cards").innerHTML=CARDS.map(([k,t,p])=>`<li>${pic(k,"(max-width:760px) 100vw,33vw")}<div><h3>${esc(t[L])}</h3><p>${esc(p[L])}</p></div></li>`).join("");
+ $("steps").innerHTML=STEPS.map(([t,p],i)=>`<li><b>${i+1}</b><h3>${esc(t[L])}</h3><p>${esc(p[L])}</p></li>`).join("");
+ $("rows").innerHTML=PROJECTS.map(p=>`<li><button class="open" data-k="${p.img}" aria-label="${esc(W.zoom[L])}: ${esc(p.t[L])}">${pic(p.img,"(max-width:760px) 100vw,60vw",'class="big"')}</button><div>${p.inset?pic(p.inset,"35vw",'class="inset"'):""}<h2>${esc(p.t[L])}</h2><p class="lead">${esc(p.d[L])}</p><ul class="dot">${p.l.map(x=>`<li>${esc(x[L])}</li>`).join("")}</ul></div></li>`).join("");
+ $("teamBox").hidden=!TEAM.length;$("team").innerHTML=TEAM.map(m=>`<li><img loading="lazy" src="${esc(m.photo)}" alt=""><div><h3>${esc(m.name)}</h3><p>${esc(m.role[L])}</p></div></li>`).join("");
+ $("rev").hidden=!REVIEWS.length;$("reviews").innerHTML=REVIEWS.map(r=>`<li><div><h3>${esc(r.name)}</h3><p>${esc(r.role[L])}</p><p>${esc(r.text[L])}</p></div></li>`).join("");
+ $("fserv").innerHTML=SPEC.map(s=>`<li><a href="#services">${esc(s[0][L])}</a></li>`).join("");
+ const k=$("kind").selectedIndex;$("kind").innerHTML=SPEC.map((s,i)=>`<option value="${i}">${esc(s[0][L])}</option>`).join("");$("kind").selectedIndex=Math.max(0,k);
+ const vals=[SITE.phone,SITE.address[L],SITE.email,SITE.whatsapp&&"+"+SITE.whatsapp],href=[`tel:${SITE.phone.replace(/\s/g,"")}`,"",`mailto:${SITE.email}`,`https://wa.me/${SITE.whatsapp}`];
+ const val=i=>!vals[i]?W.todo[L]:href[i]?`<a href="${esc(href[i])}"><bdi dir="ltr">${esc(vals[i])}</bdi></a>`:esc(vals[i]);
+ $("reach").innerHTML=REACH.map((t,i)=>`<li><h3>${esc(t[L])}</h3><p class="soft">${val(i)}</p></li>`).join("");
+ $("freach").innerHTML=REACH.map((t,i)=>`<li>${esc(t[L])}: ${val(i)}</li>`).join("");
+ label();calc();
+}
+const show=i=>{at=(i+KEYS.length)%KEYS.length;const k=KEYS[at];$("big").src=`img/${k}.webp`;$("big").alt=$("cap").textContent=IMG[k][L]};
+document.addEventListener("click",e=>{const b=e.target.closest("[data-k]");if(b){show(KEYS.indexOf(b.dataset.k));$("box").showModal()}});
+$("prev").onclick=()=>show(at-1);$("next").onclick=()=>show(at+1);$("shut").onclick=()=>$("box").close();
+$("box").onkeydown=e=>{const d={ArrowLeft:-1,ArrowRight:1}[e.key];if(d)show(at+(L==1?-d:d))};
+document.querySelector(".lang").onclick=e=>{const l=e.target.dataset.l;if(l){L=LG.indexOf(l);try{localStorage.setItem("lang",l)}catch(x){}draw()}};
+const nav=o=>{$("nav").classList.toggle("open",o);$("menu").setAttribute("aria-expanded",$("nav").classList.contains("open"))};
+$("menu").onclick=()=>nav();
+const go=()=>{const want=location.hash.slice(1),v=[...all(".view")].some(x=>x.dataset.v==want)?want:"accueil";
+ all(".view").forEach(x=>{x.classList.toggle("on",x.dataset.v==v);if(x.dataset.v!=v)x.querySelectorAll("video").forEach(m=>m.pause())});
+ all("#nav a").forEach(a=>a.hash=="#"+v?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"));
+ $("last").hidden=v=="contact";const h=v=="accueil";document.body.classList.toggle("home",h);$("lm").src=h?"img/mark-w.webp":"img/mark.webp";$("lw").src=h?"img/word-w.webp":"img/word.webp";nav(false);scrollTo(0,0)};
+addEventListener("hashchange",go);
+document.querySelector(".does ul").onpointerover=e=>{const l=e.target.closest("li");if(l)$("peek").src=`img/${PEEK[[...l.parentNode.children].indexOf(l)]}.webp`};
+$("nav").addEventListener("click",()=>nav(false));
+["who","town","kind","area","floors","msg"].forEach(i=>$(i).addEventListener("input",calc));
+$("form").onsubmit=e=>{e.preventDefault();$("send").click()};
+$("send").onclick=e=>{touched=true;calc();if($("err").textContent){e.preventDefault();$($("who").value.trim()?"town":"who").focus()}};
+/* Villa 3D : démarre seule sur ordinateur avec bonne connexion, sinon au toucher */
+const net=navigator.connection||{},calm=matchMedia("(prefers-reduced-motion:reduce)").matches,small=matchMedia("(max-width:900px),(pointer:coarse)").matches;
+let v3=null,wait=null,dead=false,inView=true,room=-1,floor=2,mode="tour",from=null,asked=false;
+function label(){
+ $("where").firstChild.textContent=(room<0?FRONT:VILLA[room])[L];$("where").lastChild.textContent=FLOOR[floor][L];
+ const f=document.activeElement?.dataset?.r;
+ $("rooms").innerHTML=ORDER.map(i=>`<button data-r="${i}" aria-pressed="${v3&&i==room?"true":"false"}">${esc((i<0?FRONT:VILLA[i])[L])}</button>`).join("");
+ if(f)document.querySelector(`[data-r="${f}"]`)?.focus();
+ $("auto").setAttribute("aria-pressed",mode=="tour");$("load").firstChild.textContent=(dead?W.no3:W.l3)[L];
+}
+const live=()=>v3?.run(!dead&&!document.hidden&&(inView||document.body.classList.contains("exploring"))&&document.querySelector(".view.on").dataset.v=="accueil"&&(!calm||document.body.classList.contains("exploring")));
+function fail(){dead=true;leave();$("villa").classList.remove("live");$("villa").classList.add("dead");$("load").hidden=!asked;v3?.run(false);label()}
+function load3(){
+ return wait||=(async()=>{$("load").hidden=false;
+  try{const m=await import("./villa/villa.js");
+   v3=await m.start($("stage"),{low:small,reduce:calm,cars:!net.saveData,progress:p=>$("load").style.setProperty("--p",p*100+"%"),
+    room:(i,f)=>{room=i;floor=f;label();const b=document.querySelector(`[data-r="${i}"]`),r=$("rooms");if(b)r.scrollBy({left:b.getBoundingClientRect().left-r.getBoundingClientRect().left-r.clientWidth/2+b.clientWidth/2,behavior:calm?"auto":"smooth"})},
+    mode:x=>{mode=x;label()},slow:fail});
+   $("load").hidden=true;$("villa").classList.add("live");v3.explore(document.body.classList.contains("exploring"));label();live();
+  }catch(e){console.warn(e);fail()}})();
+}
+const rest=()=>[document.querySelector("header"),$("last"),document.querySelector("footer"),...[...$("villa").parentNode.children].filter(x=>x!=$("villa")),$("villa").querySelector(".open3")];
+function enter(i){
+ asked=true;
+ if(dead){if(!v3){$("load").hidden=false;return}dead=false;$("load").hidden=true;$("villa").classList.remove("dead");$("villa").classList.add("live")}
+ if(!document.body.classList.contains("exploring")){from=document.activeElement;scrollTo(0,0);document.body.classList.add("exploring");rest().forEach(x=>x.inert=true);v3?.explore(true);$("quit").focus()}
+ const act=()=>{if(dead||!v3)return;if(i==null){calm?v3.goTo(-1):v3.tour()}else v3.goTo(i);live()};
+ v3?act():load3().then(act);
+}
+function leave(){if(!document.body.classList.contains("exploring"))return;
+ document.body.classList.remove("exploring");rest().forEach(x=>x.inert=false);v3?.explore(false);if(!calm)v3?.tour();live();(from?.isConnected&&from!=document.body?from:$("enter")).focus()}
+$("enter").onclick=()=>enter();$("auto").onclick=()=>v3?.tour();$("quit").onclick=leave;
+$("rooms").onclick=e=>{const b=e.target.closest("[data-r]");if(b)enter(+b.dataset.r)};
+addEventListener("keydown",e=>e.key=="Escape"&&leave());document.addEventListener("visibilitychange",live);
+new IntersectionObserver(e=>{inView=e[0].isIntersecting;live()}).observe($("villa"));
+addEventListener("hashchange",()=>{leave();live()});
+draw();go();
+if(!small&&!calm&&!net.saveData&&(!net.effectiveType||net.effectiveType=="4g")&&location.protocol!="file:"&&document.querySelector(".view.on").dataset.v=="accueil")
+ addEventListener("load",()=>setTimeout(load3,600));
+}
+</script>
+</body>
+</html>
